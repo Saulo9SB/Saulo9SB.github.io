@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.saulo9sb.bolsillo",
+      "sha256_cert_fingerprints": ["F9:33:48:E6:3A:43:95:C7:AF:FA:27:93:1B:ED:44:D3:ED:F3:BE:91:3E:3F:9B:CF:8D:6A:4B:A9:54:82:9C:68"]
+    }
+  }
+]
