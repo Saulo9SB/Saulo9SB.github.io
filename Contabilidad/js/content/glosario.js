@@ -78,5 +78,19 @@ CL.glos = [
 ['UMA','Unidad de Medida y Actualización: $117.31 diarios hasta el 31 de enero de 2027.','imss/sbc'],
 ['Utilidad','Lo que queda de los ingresos tras restar costos y gastos.','cero/palabras'],
 ['Valor en aduana','Base para los impuestos de importación: precio más gastos hasta la entrada.','comercio/aduana-basico'],
-['XML','Archivo de datos de la factura. Es el que vale.','cero/documentos']
+['XML','Archivo de datos de la factura. Es el que vale.','cero/documentos'],
+['Acta constitutiva','Documento con el que nace una empresa: socios, capital, objeto y reglas.','empresas/constituir'],
+['ARCO','Derechos sobre tus datos: Acceso, Rectificación, Cancelación y Oposición.','empresas/datos'],
+['Aviso de privacidad','Documento que dice qué datos personales pides y para qué.','empresas/datos'],
+['Beneficiario controlador','Persona física que al final controla una empresa o recibe sus beneficios.','empresas/constituir'],
+['Checador','Sistema que registra la entrada y salida de cada trabajador.','empresas/checador'],
+['Horas extra','Tiempo que pasa de la jornada máxima. Se paga al doble o al triple.','empresas/jornada-2027'],
+['ICSOE','Informe cuatrimestral al IMSS sobre contratos de servicios especializados.','empresas/repse'],
+['Incidencia','Lo que explica una marca faltante o distinta: permiso, falla, vacaciones, corrección.','empresas/checador'],
+['Ley de Ingresos','Ley anual con recargos, estímulos y tasas especiales de ese año.','leyes/ley-2027'],
+['Ley Silla','Reforma laboral que pide asientos y descansos para quien trabaja de pie.','empresas/laboral'],
+['NOM-035','Norma para prevenir estrés, cargas excesivas y violencia en el trabajo.','empresas/laboral'],
+['REPSE','Registro obligatorio para prestar servicios especializados con personal propio.','empresas/repse'],
+['SISUB','Informe cuatrimestral al Infonavit sobre servicios especializados.','empresas/repse'],
+['STPS','Secretaría del Trabajo y Previsión Social.','empresas/checador']
 ].map(([t, d, r]) => ({ t, d, r }));

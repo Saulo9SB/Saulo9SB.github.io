@@ -2,7 +2,7 @@
 
 Curso web gratuito de contabilidad e impuestos en México, de cero a avanzado: https://saulo9sb.github.io/Contabilidad/
 
-12 capítulos, 62 lecciones, 9 juegos, 10 calculadoras, glosario con tooltips, libro de cuentas, calendario fiscal, notas y examen. Sin dependencias ni servidor: los datos del usuario se quedan en su navegador.
+13 capítulos, 72 lecciones, 10 juegos, 13 calculadoras, glosario con tooltips, libro de cuentas, checador de práctica, calendario fiscal, notas y examen. Sin dependencias ni servidor: los datos del usuario se quedan en su navegador.
 
 - `js/core.js`: cifras vigentes en `CL.D` (tarifas, UMA, salario mínimo) y ayudantes.
 - `js/content/`: lecciones (`c1` a `c4`) y glosario.
