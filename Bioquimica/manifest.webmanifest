@@ -1,0 +1,12 @@
+{
+  "name": "BioAtlas · Curso de Bioquímica desde Cero",
+  "short_name": "BioAtlas",
+  "description": "Bioquímica desde cero: átomos, células, medicamentos, plaguicidas, limpieza y laboratorios.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e0b14",
+  "theme_color": "#0e0b14",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
