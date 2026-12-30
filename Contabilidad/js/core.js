@@ -9,7 +9,7 @@ CL.D = {
   resicoMes: [[25000,1],[50000,1.1],[83333.33,1.5],[208333.33,2],[5000000,2.5]],
   resicoAnual: [[300000,1],[600000,1.1],[1000000,1.5],[2500000,2],[5000000,2.5]],
   jornada: 46, dobles: 9, /* máximo semanal y horas extra al doble en 2027 */
-  subsidio: 535.65, subsidioTope: 11492.66,
+  subsidio: 635.50, subsidioTope: 12699.39, /* enero 2027: 17.82% de la UMA mensual de 2026. Desde febrero: 17.13% de la UMA nueva */
   /* Cesantía y vejez, parte patronal 2027: [tope en veces UMA, %] */
   cyv: [[1.5,3.807],[2,5.276],[2.5,6.157],[3,6.745],[3.5,7.164],[4,7.479],[Infinity,8.603]]
 };
@@ -36,12 +36,12 @@ const Store = {
   get(k, d) { try { const v = localStorage.getItem('contalab-' + k); return v === null ? (k in this.mem ? this.mem[k] : d) : JSON.parse(v); } catch (e) { return k in this.mem ? this.mem[k] : d; } },
   set(k, v) { this.mem[k] = v; try { localStorage.setItem('contalab-' + k, JSON.stringify(v)); } catch (e) { } },
   del(k) { delete this.mem[k]; try { localStorage.removeItem('contalab-' + k); } catch (e) { } },
-  CLAVES: ['hechas', 'notas', 'juegos', 'examen', 'falladas', 'libro', 'digito', 'checador'],
+  CLAVES: ['hechas', 'notas', 'juegos', 'examen', 'falladas', 'libro', 'digito', 'checador', 'cuad', 'simul'],
   todo() { return { app: 'contalab', datos: Object.fromEntries(this.CLAVES.map(k => [k, this.get(k, null)]).filter(x => x[1] !== null)) }; },
   carga(o) {
     const d = o && o.app === 'contalab' && o.datos; if (!d) throw Error('formato');
     const arr = x => Array.isArray(x), txt = x => arr(x) && x.every(s => typeof s === 'string'), obj = (x, t) => x && typeof x === 'object' && !arr(x) && Object.values(x).every(v => typeof v === t);
-    const ok = { hechas: txt, falladas: txt, notas: x => obj(x, 'string'), juegos: x => obj(x, 'number'), examen: Number.isFinite, digito: Number.isFinite, checador: x => arr(x) && x.every(r => r && typeof r.p === 'string' && ['e', 's', 'i'].includes(r.k) && Number.isFinite(r.t) && typeof (r.n ?? '') === 'string'), libro: x => arr(x) && x.every(r => r && ['id', 'f', 't', 'c', 'n'].every(k => typeof r[k] === 'string') && Number.isFinite(r.m)) };
+    const ok = { hechas: txt, falladas: txt, notas: x => obj(x, 'string'), juegos: x => obj(x, 'number'), cuad: x => obj(x, 'number'), simul: x => obj(x, 'number'), examen: Number.isFinite, digito: Number.isFinite, checador: x => arr(x) && x.every(r => r && typeof r.p === 'string' && ['e', 's', 'i'].includes(r.k) && Number.isFinite(r.t) && typeof (r.n ?? '') === 'string'), libro: x => arr(x) && x.every(r => r && ['id', 'f', 't', 'c', 'n'].every(k => typeof r[k] === 'string') && Number.isFinite(r.m)) };
     const ks = this.CLAVES.filter(k => k in d); if (!ks.every(k => ok[k](d[k]))) throw Error('datos'); ks.forEach(k => this.set(k, d[k]));
   },
   limpia() { [...this.CLAVES, ...CL.calcs.map(c => 'calc-' + c.id)].forEach(k => this.del(k)); }

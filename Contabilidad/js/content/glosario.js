@@ -92,5 +92,13 @@ CL.glos = [
 ['NOM-035','Norma para prevenir estrés, cargas excesivas y violencia en el trabajo.','empresas/laboral'],
 ['REPSE','Registro obligatorio para prestar servicios especializados con personal propio.','empresas/repse'],
 ['SISUB','Informe cuatrimestral al Infonavit sobre servicios especializados.','empresas/repse'],
-['STPS','Secretaría del Trabajo y Previsión Social.','empresas/checador']
+['STPS','Secretaría del Trabajo y Previsión Social.','empresas/checador'],
+['CUCA','Cuenta de Capital de Aportación: lo que los socios pusieron, actualizado.','empresas/coeficiente'],
+['Finiquito','Pago de lo que ya se ganó el trabajador al terminar la relación laboral.','imss/finiquito'],
+['Liquidación','Finiquito más indemnización, por despido injustificado.','imss/finiquito'],
+['Dividendo','Ganancia que la empresa reparte a sus socios.','empresas/coeficiente'],
+['Prima de antigüedad','12 días de salario por año trabajado, con sueldo topado a 2 mínimos.','imss/finiquito'],
+['Pago definitivo','Impuesto que ya no se ajusta después.','regimenes/plataformas'],
+['Anexo 8','Parte de la Miscelánea con las tarifas de ISR.','leyes/rmf-2027'],
+['Subsidio para el empleo','Rebaja del ISR para sueldos bajos.','personal/nomina']
 ].map(([t, d, r]) => ({ t, d, r }));
